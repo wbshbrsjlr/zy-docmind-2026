@@ -1,0 +1,39 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+env/
+
+# 环境变量（含密钥）
+.env
+.env.local
+.env.*.local
+
+# 向量数据库
+chroma_db/
+chroma_db_v15/
+*.chroma
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+
+# 测试文档（可选，如果不想上传大文件）
+ docs/*.pdf
+ docs/*.docx
+ docs/*.xlsx
+
+
+# 日志文件
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
