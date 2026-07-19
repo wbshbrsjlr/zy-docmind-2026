@@ -16,6 +16,7 @@ env/
 .env.*.local
 
 # 向量数据库
+test/
 chroma_db/
 chroma_db_v15/
 *.chroma
@@ -30,6 +31,11 @@ chroma_db_v15/
  docs/*.docx
  docs/*.xlsx
 
+# 固定文件
+collector.py
+project_code.txt
+test.py
+uv.lock
 
 # 日志文件
 *.log
@@ -37,3 +43,4 @@ chroma_db_v15/
 # 操作系统
 .DS_Store
 Thumbs.db
+
