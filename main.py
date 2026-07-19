@@ -14,6 +14,7 @@ from core.config import Config
 from core.http_client import LoggingHttpClient
 # 从工具模块导入知识库查询工具函数
 from tools.rag_tool import query_knowledge_base
+from tools.sql_tool import query_sql_database          # 🆕 新增导入
 # 从向量存储索引管道模块导入索引函数
 from stores.index_pipeline import index_pipeline
 
@@ -40,7 +41,7 @@ llm = ChatOpenAI(
 # ---------- 启动时索引 ----------
 # 打印分隔线和启动信息
 print("=" * 60)
-print("DocMind V1.5 启动中...")
+print("DocMind 启动中...")
 print("=" * 60)
 # 调用索引管道，指定文档目录和 LLM 实例
 index_pipeline(docs_dir="./docs", llm=llm)
@@ -53,13 +54,14 @@ agent = create_agent(
     # 指定使用的模型
     model=llm,
     # 提供工具列表（知识库查询工具）
-    tools=[query_knowledge_base],
+    tools=[query_knowledge_base, query_sql_database],  # 🆕 加入第二个工具
     # 设置系统提示词，指导智能体行为
     system_prompt=(
-        "你是企业文档智能助手 DocMind V1.5。\n"
-        "1. 回答问题时，优先使用 query_knowledge_base 工具检索知识库。\n"
-        "2. 检索结果已包含来源页码、章节标签和父级上下文，请综合使用。\n"
-        "3. 回答时尽量注明信息来源（如'根据第3页...'）。"
+        "你是企业文档智能助手 DocMind 。\n"
+        "1. 当用户询问 PDF/Word/Excel 里的内容时，使用 query_knowledge_base。\n"
+        "2. 当用户询问数据报表、财务数字、统计指标时，请根据问题生成 SQL，使用 query_sql_database 查询。\n"
+        "3. 如果问题需要同时用到两者，你可以先查数据库，再查文档，最后汇总。\n"
+        "4. 回答要注明数据来源（数据库或文档）。"
     ),
     # 传入检查点保存器，实现对话记忆
     checkpointer=memory
@@ -68,8 +70,7 @@ agent = create_agent(
 # ---------- 对话循环 ----------
 # 打印就绪信息和提示
 print("\n" + "=" * 60)
-print("DocMind V1.5 已就绪")
-print("📌 新增特性: OCR扫描件 | 语义分块 | Q2Q问题 | 元数据指纹 | 父子索引")
+print("DocMind 已就绪")
 print("输入 'exit' 退出")
 print("=" * 60)
 
@@ -106,9 +107,9 @@ while True:
     print("-" * 60)
     # 如果找到了 AI 消息，则打印其内容
     if last_ai_msg:
-        print(f"🤖 DocMind V1.5: {last_ai_msg.content}")
+        print(f"🤖 DocMind: {last_ai_msg.content}")
     else:
         # 否则打印未获取到有效回复的提示
-        print("🤖 DocMind V1.5: (未获取到有效回复)")
+        print("🤖 DocMind: (未获取到有效回复)")
     # 打印分隔线
     print("-" * 60)
